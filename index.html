@@ -105,15 +105,177 @@ textarea{min-height:170px;resize:vertical}
 @media (prefers-reduced-motion:reduce){.kid,.wave,.eyes{animation:none}}
 @media (max-width:380px){.card{padding:28px 18px 20px}.card p{font-size:1.3rem}.words{margin-top:70px}.count small{font-size:.78rem}.count b{font-size:2rem}.words span{padding:4px 11px;font-size:.92rem}}
 @media (prefers-reduced-motion:reduce){.lights i,.gift,.b,.petal,.heart{animation-duration:.01s;animation-iteration-count:1}.hb span,.nm{animation-duration:.01s;animation-delay:0s}}
+
+/* Romantic premium finish + glowing shine chain */
+body::before{
+  content:"";position:fixed;inset:10px;z-index:0;pointer-events:none;
+  border:1px solid rgba(255,214,227,.16);border-radius:24px;
+  box-shadow:inset 0 0 45px rgba(255,122,168,.08),0 0 35px rgba(255,122,168,.08);
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.24;
+  background-image:radial-gradient(2px 2px at 12% 22%,#fff 40%,transparent 60%),
+    radial-gradient(2px 2px at 78% 18%,#ffd6e3 40%,transparent 60%),
+    radial-gradient(1.5px 1.5px at 32% 72%,#ffcf7a 40%,transparent 60%),
+    radial-gradient(2px 2px at 88% 68%,#fff 40%,transparent 60%);
+  background-size:220px 220px;
+  animation:starDrift 18s linear infinite;
+}
+@keyframes starDrift{to{background-position:220px 440px}}
+.shine-chain{
+  position:relative;z-index:4;height:34px;margin:0 -10px 2px;
+  display:flex;align-items:flex-start;justify-content:space-around;
+  color:var(--gold);font-size:19px;text-shadow:0 0 12px var(--gold);
+}
+.shine-chain::before{
+  content:"";position:absolute;left:-2%;right:-2%;top:-13px;height:34px;
+  border-bottom:2px solid rgba(255,214,227,.5);border-radius:0 0 50% 50%;
+  filter:drop-shadow(0 0 5px rgba(255,207,122,.65));
+}
+.shine-chain i{
+  position:relative;margin-top:10px;width:9px;height:13px;border-radius:50%;
+  background:#fff0b8;box-shadow:0 0 7px 3px #ffcf7a,0 0 19px 7px rgba(255,207,122,.55);
+  animation:chainGlow 1.8s ease-in-out infinite alternate;
+}
+.shine-chain i:nth-of-type(2n){background:#ffd6e3;box-shadow:0 0 8px 3px #ff7aa8,0 0 18px 6px rgba(255,122,168,.6);animation-delay:.5s}
+.shine-chain i:nth-of-type(3n){animation-delay:1s}
+@keyframes chainGlow{from{opacity:.45;transform:scale(.8)}to{opacity:1;transform:scale(1.18)}}
+.hb{text-shadow:0 0 18px rgba(255,214,227,.35),0 0 38px rgba(255,122,168,.3)}
+.nm{
+  background:linear-gradient(90deg,#ffe8a8,#fff0f5 35%,#ffb7d0 65%,#ffe8a8);
+  background-size:220% auto;-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;filter:drop-shadow(0 0 18px rgba(255,207,122,.45));
+  animation:fade 1.6s .9s forwards,nameShine 5s linear infinite;
+}
+@keyframes nameShine{to{background-position:220% center}}
+.count div{
+  box-shadow:0 8px 25px rgba(0,0,0,.12),inset 0 0 18px rgba(255,214,227,.06);
+  transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+.count div:hover{transform:translateY(-5px);border-color:rgba(255,207,122,.75);box-shadow:0 0 22px rgba(255,122,168,.22)}
+.b{filter:drop-shadow(0 10px 12px rgba(0,0,0,.2))}
+.words span{box-shadow:0 5px 18px rgba(0,0,0,.12),0 0 15px rgba(255,122,168,.12)}
+.gift{filter:drop-shadow(0 12px 18px rgba(0,0,0,.22))}
+.card{
+  border:1px solid rgba(194,24,91,.18);
+  background:linear-gradient(145deg,#fffdf9 0%,#fff0f4 52%,#ffe2eb 100%);
+}
+.card p{letter-spacing:.15px}
+.hint{ text-shadow:0 2px 12px rgba(255,122,168,.2)}
+@media (prefers-reduced-motion:reduce){
+  body::after,.shine-chain i,.nm{animation:none}
+}
+
+
+/* Shinchan arrives with Sangita's birthday cake after the gift opens */
+.shinchan-entry{
+  display:none;position:relative;width:min(100%,430px);height:190px;
+  margin:8px auto 0;overflow:hidden;opacity:0;
+}
+.shinchan-entry.arrive{display:block;animation:entryReveal .6s ease forwards}
+@keyframes entryReveal{to{opacity:1}}
+.shinchan{
+  position:absolute;left:-190px;bottom:5px;width:180px;height:155px;
+  animation:shinchanWalk 2.1s cubic-bezier(.2,.8,.25,1) forwards;
+  filter:drop-shadow(0 8px 8px rgba(0,0,0,.2));
+}
+@keyframes shinchanWalk{
+  0%{left:-190px;transform:translateY(0)}
+  18%{transform:translateY(-8px)}
+  36%{transform:translateY(0)}
+  54%{transform:translateY(-7px)}
+  72%{transform:translateY(0)}
+  100%{left:calc(50% - 90px);transform:translateY(0)}
+}
+.sc-head{
+  position:absolute;left:48px;top:0;width:78px;height:68px;
+  background:#ffd2a8;border:2px solid #8b3b32;border-radius:43% 48% 45% 45%;
+  z-index:3;
+}
+.sc-hair{
+  position:absolute;left:-5px;top:-9px;width:86px;height:31px;
+  background:#28202b;border-radius:55% 50% 20% 20%;
+  clip-path:polygon(0 70%,8% 12%,25% 38%,34% 0,49% 34%,62% 2%,72% 39%,91% 12%,100% 75%,88% 100%,8% 100%);
+}
+.sc-brow{position:absolute;top:29px;width:19px;height:5px;background:#38202a;border-radius:100%;z-index:2}
+.sc-brow.left{left:12px;transform:rotate(8deg)}.sc-brow.right{right:12px;transform:rotate(-8deg)}
+.sc-eye{position:absolute;top:37px;width:7px;height:9px;background:#241b25;border-radius:50%;z-index:2}
+.sc-eye.left{left:20px}.sc-eye.right{right:20px}
+.sc-cheek{position:absolute;top:47px;width:13px;height:7px;background:#f58b91;border-radius:50%;opacity:.8}
+.sc-cheek.left{left:5px}.sc-cheek.right{right:5px}
+.sc-mouth{position:absolute;left:31px;top:48px;width:17px;height:10px;border-bottom:3px solid #8b303d;border-radius:50%}
+.sc-body{
+  position:absolute;left:54px;top:63px;width:67px;height:70px;
+  background:#e94c55;border:2px solid #8b303d;border-radius:17px 17px 10px 10px;z-index:2;
+}
+.sc-shirt-heart{position:absolute;left:24px;top:18px;color:#fff0ce;font-size:17px}
+.sc-arm{
+  position:absolute;left:105px;top:77px;width:48px;height:13px;
+  background:#ffd2a8;border:2px solid #8b3b32;border-radius:12px;
+  transform:rotate(-13deg);z-index:4;
+}
+.sc-hand{
+  position:absolute;left:143px;top:70px;width:17px;height:17px;
+  background:#ffd2a8;border:2px solid #8b3b32;border-radius:50%;z-index:5;
+}
+.sc-legs{position:absolute;left:62px;top:126px;display:flex;gap:25px;z-index:1}
+.sc-legs i{display:block;width:15px;height:22px;background:#f3c72e;border:2px solid #8b6330;border-radius:5px 5px 8px 8px;transform:rotate(5deg)}
+.sc-legs i+ i{transform:rotate(-5deg)}
+.sc-cake{
+  position:absolute;left:125px;top:77px;width:54px;height:50px;z-index:6;
+  animation:cakeBounce .65s ease-in-out 2.1s 2;
+}
+@keyframes cakeBounce{50%{transform:translateY(-8px) rotate(3deg)}}
+.sc-cake-base{
+  position:absolute;left:2px;bottom:5px;width:51px;height:25px;
+  background:linear-gradient(#ff9fbd,#f05d8b);border:2px solid #a63c61;
+  border-radius:7px 7px 10px 10px;
+}
+.sc-icing{
+  position:absolute;left:2px;top:12px;width:51px;height:12px;
+  color:#fff8e9;background:#fff0dc;border-radius:8px 8px 5px 5px;
+  font-size:9px;line-height:12px;letter-spacing:2px;text-align:center;z-index:2;
+}
+.sc-plate{
+  position:absolute;left:-2px;bottom:0;width:59px;height:6px;
+  background:#fff0d9;border:1px solid #c78a8a;border-radius:50%;
+}
+.sc-candle{
+  position:absolute;left:25px;top:0;width:5px;height:15px;
+  background:repeating-linear-gradient(45deg,#fff 0 3px,#ff6f91 3px 5px);
+  z-index:3;
+}
+.sc-candle i{
+  position:absolute;left:-3px;top:-9px;width:10px;height:12px;
+  background:#ffd45e;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
+  box-shadow:0 0 12px #ffd45e;animation:flame .45s ease-in-out infinite alternate;
+}
+@keyframes flame{to{transform:rotate(-45deg) scale(.8);opacity:.7}}
+.shinchan-bubble{
+  position:absolute;left:50%;top:5px;transform:translateX(-50%);
+  white-space:nowrap;background:#fff5ee;color:#7a1f55;border:1px solid #ffb4ce;
+  border-radius:18px 18px 18px 4px;padding:8px 13px;font-weight:800;
+  box-shadow:0 5px 18px rgba(0,0,0,.18);opacity:0;z-index:8;
+}
+.shinchan-entry.arrive .shinchan-bubble{animation:bubblePop .45s 1.6s ease forwards}
+@keyframes bubblePop{from{opacity:0;transform:translateX(-50%) scale(.6)}to{opacity:1;transform:translateX(-50%) scale(1)}}
+@media(max-width:380px){.shinchan-entry{height:175px;transform:scale(.92);transform-origin:top center;margin-bottom:-12px}}
+@media(prefers-reduced-motion:reduce){
+ .shinchan-entry.arrive{opacity:1}.shinchan{left:calc(50% - 90px);animation:none}
+ .shinchan-bubble{opacity:1;animation:none}
+}
+
 </style>
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
+<div class="shine-chain" aria-hidden="true"><span>✦</span><i></i><i></i><i></i><i></i><i></i><span>♡</span></div>
 <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <main>
   <h1 class="hb"><span>Happy</span> <span>Birthday</span></h1>
   <p class="nm">Sangita</p>
   <p class="sub">Meri jaan • 20 December ♥</p>
+  <p style="margin:0 auto 8px;color:#ffd6e3;font-family:'Caveat',cursive;font-size:1.35rem;text-shadow:0 0 12px rgba(255,122,168,.55)">You are my favourite kind of forever ✨</p>
 
   <div class="count" aria-label="Birthday countdown">
     <div><b id="cd">0</b><small>din</small></div>
@@ -139,6 +301,30 @@ textarea{min-height:170px;resize:vertical}
     <span class="box"></span><span class="lid"></span><span class="glow"></span><span class="lock">🔒</span>
   </button>
   <p class="hint" id="ghint">🔒 Ye gift 20 December ko apne aap khulega. Tab tak kahin bhi tap karke dil wale fireworks dekho!</p>
+
+<div class="shinchan-entry" id="shinchanEntry" aria-live="polite">
+  <div class="shinchan-bubble">Sangita didi! Cake le aaya! 🎂</div>
+  <div class="shinchan" role="img" aria-label="Cute cartoon boy bringing a birthday cake">
+    <div class="sc-head">
+      <div class="sc-hair"></div>
+      <div class="sc-brow left"></div><div class="sc-brow right"></div>
+      <div class="sc-eye left"></div><div class="sc-eye right"></div>
+      <div class="sc-cheek left"></div><div class="sc-cheek right"></div>
+      <div class="sc-mouth"></div>
+    </div>
+    <div class="sc-body"><span class="sc-shirt-heart">♥</span></div>
+    <div class="sc-arm"></div>
+    <div class="sc-hand"></div>
+    <div class="sc-legs"><i></i><i></i></div>
+    <div class="sc-cake">
+      <div class="sc-candle"><i></i></div>
+      <div class="sc-icing">♥ ♥ ♥</div>
+      <div class="sc-cake-base"></div>
+      <div class="sc-plate"></div>
+    </div>
+  </div>
+</div>
+
 
   <section class="card" id="card" aria-live="polite">
     <p id="msg"></p>
