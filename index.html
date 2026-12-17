@@ -12,7 +12,7 @@
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#a52a6c 0%,transparent 55%),radial-gradient(ellipse at 50% 100%,var(--bg2),var(--bg1) 75%) fixed;color:var(--cream);font-family:'Nunito',system-ui,sans-serif;text-align:center;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#a52a6c 0%,transparent 55%),radial-gradient(ellipse at 50% 100%,var(--bg2),var(--bg1) 75%) fixed;color:var(--cream);font-family:'Nunito',system-ui,sans-serif;text-align:center;overflow-x:hidden;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
 .lights{position:relative;height:50px;display:flex;justify-content:space-around;margin:0 -6px;z-index:2}
 .lights::before{content:"";position:absolute;left:-2%;right:-2%;top:-10px;height:34px;border-bottom:2px solid rgba(255,245,238,.28);border-radius:50%}
@@ -25,7 +25,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
 .heart{bottom:-40px;top:auto;color:var(--rose);font-style:normal;opacity:.5;animation-name:rise}
 @keyframes fall{to{transform:translate(var(--dx),112vh) rotate(var(--r))}}
 @keyframes rise{to{transform:translate(var(--dx),-115vh) rotate(var(--r));opacity:0}}
-main{position:relative;z-index:3;max-width:620px;margin:0 auto;padding:0 16px 70px}
+main{position:relative;z-index:3;max-width:620px;margin:0 auto;padding:0 16px 160px}
 .hb{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2.6rem,12vw,4.2rem);margin:0;line-height:1.1;color:var(--blush);overflow:hidden;padding:6px 0}
 .hb span{display:inline-block;transform:translateY(120%);animation:up .9s cubic-bezier(.2,1.2,.3,1) forwards}
 .hb span:nth-child(2){animation-delay:.25s}
@@ -34,12 +34,12 @@ main{position:relative;z-index:3;max-width:620px;margin:0 auto;padding:0 16px 70
 @keyframes fade{to{opacity:1}}
 .sub{margin:4px 0 6px;opacity:.9;font-weight:700}
 .count{display:flex;gap:10px;justify-content:center;margin:12px 0 0}
-.count div{background:rgba(255,214,227,.12);border:1px solid rgba(255,214,227,.3);border-radius:16px;min-width:66px;padding:10px 6px;backdrop-filter:blur(4px)}
+.count div{background:rgba(255,214,227,.12);border:1px solid rgba(255,214,227,.3);border-radius:16px;flex:1;max-width:78px;min-width:0;padding:10px 4px;backdrop-filter:blur(4px)}
 .count b{display:block;font-family:'Great Vibes',cursive;font-weight:400;font-size:2.3rem;line-height:1.1;color:var(--gold);font-variant-numeric:tabular-nums}
 .count small{opacity:.8}
 #cd-note{min-height:1.6em;margin:8px 0 0;font-weight:700;color:var(--blush)}
-.balloons{display:flex;justify-content:center;gap:clamp(4px,2vw,12px);height:190px;margin-top:12px;align-items:flex-end}
-.b{position:relative;width:clamp(40px,11.5vw,66px);height:clamp(52px,14.5vw,84px);border:0;border-radius:50% 50% 48% 48%/58% 58% 42% 42%;font:800 clamp(1.2rem,5vw,1.9rem) 'Nunito',sans-serif;color:#fff;cursor:pointer;opacity:0;transform:translateY(240px);animation:fly 1.6s cubic-bezier(.2,.9,.3,1) forwards,bob 3.2s ease-in-out infinite;box-shadow:inset -8px -10px 0 rgba(0,0,0,.13),inset 6px 8px 0 rgba(255,255,255,.3)}
+.balloons{--g:clamp(3px,1.4vw,10px);--bw:min(66px,calc((100vw - 32px - 6*var(--g))/7));display:flex;justify-content:center;gap:var(--g);height:190px;margin-top:12px;align-items:flex-end}
+.b{position:relative;width:var(--bw);height:calc(var(--bw)*1.27);touch-action:manipulation;border:0;border-radius:50% 50% 48% 48%/58% 58% 42% 42%;font:800 clamp(1rem,4.8vw,1.9rem) 'Nunito',sans-serif;color:#fff;cursor:pointer;opacity:0;transform:translateY(240px);animation:fly 1.6s cubic-bezier(.2,.9,.3,1) forwards,bob 3.2s ease-in-out infinite;box-shadow:inset -8px -10px 0 rgba(0,0,0,.13),inset 6px 8px 0 rgba(255,255,255,.3)}
 .b::before{content:"";position:absolute;left:50%;bottom:-8px;width:10px;height:10px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:2px}
 .b::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:60px;margin-top:6px;background:rgba(255,245,238,.5)}
 .b:nth-child(1){background:var(--rose);animation-delay:1.1s,2.7s}
@@ -60,7 +60,7 @@ main{position:relative;z-index:3;max-width:620px;margin:0 auto;padding:0 16px 70
 .hint{opacity:.85;margin:10px 0 0}
 .flash{animation:fl2 .6s}
 @keyframes fl2{30%{transform:scale(1.08);color:var(--gold)}}
-.gift{margin:28px auto 0;display:block;width:150px;height:150px;position:relative;background:none;border:0;cursor:pointer;animation:wob 2.4s ease-in-out infinite}
+.gift{touch-action:manipulation;margin:28px auto 0;display:block;width:150px;height:150px;position:relative;background:none;border:0;cursor:pointer;animation:wob 2.4s ease-in-out infinite}
 @keyframes wob{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-6deg)}90%{transform:rotate(6deg)}95%{transform:rotate(-3deg)}}
 .gift .box{position:absolute;left:12px;right:12px;bottom:0;height:98px;background:var(--rose);border-radius:8px;box-shadow:inset -12px 0 0 rgba(0,0,0,.13)}
 .gift .box::before,.gift .lid::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:22px;margin-left:-11px;background:var(--gold)}
@@ -89,6 +89,21 @@ summary{cursor:pointer;font-weight:700}
 label{display:block;margin:12px 0 4px;font-size:.9rem;opacity:.85}
 input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--cream);border:0;border-radius:10px;padding:10px 12px}
 textarea{min-height:170px;resize:vertical}
+.pal{position:fixed;left:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;flex-direction:column;align-items:flex-start;pointer-events:none}
+.say{background:var(--cream);color:var(--ink);border-radius:14px 14px 14px 2px;padding:7px 11px;font-weight:800;font-size:.85rem;max-width:min(190px,62vw);margin:0 0 6px 16px;box-shadow:0 4px 10px rgba(0,0,0,.3);transition:opacity .3s,transform .3s;transform-origin:left bottom}
+.say.hide{opacity:0;transform:scale(.7)}
+.kid{pointer-events:auto;background:none;border:0;padding:0;width:84px;cursor:pointer;touch-action:manipulation;transform-origin:50% 100%;animation:hop 1.8s ease-in-out infinite}
+.kid svg{display:block;width:100%;height:auto;overflow:visible}
+.kid:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:12px}
+@keyframes hop{0%,55%,100%{transform:none}65%{transform:scale(1.08,.92)}78%{transform:translateY(-16px) scale(.95,1.06)}90%{transform:scale(1.06,.94)}}
+.kid.jump{animation:big .8s ease-out}
+@keyframes big{0%{transform:scale(1.1,.85)}35%{transform:translateY(-70px) rotate(-12deg) scale(.95,1.1)}70%{transform:translateY(-24px) rotate(10deg)}100%{transform:none}}
+.wave{transform-box:fill-box;transform-origin:50% 100%;animation:wv .7s ease-in-out infinite alternate}
+@keyframes wv{to{transform:rotate(-28deg)}}
+.eyes{transform-box:fill-box;transform-origin:center;animation:bl2 4s infinite}
+@keyframes bl2{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion:reduce){.kid,.wave,.eyes{animation:none}}
+@media (max-width:380px){.card{padding:28px 18px 20px}.card p{font-size:1.3rem}.words{margin-top:70px}.count small{font-size:.78rem}.count b{font-size:2rem}.words span{padding:4px 11px;font-size:.92rem}}
 @media (prefers-reduced-motion:reduce){.lights i,.gift,.b,.petal,.heart{animation-duration:.01s;animation-iteration-count:1}.hb span,.nm{animation-duration:.01s;animation-delay:0s}}
 </style>
 </head>
@@ -130,7 +145,7 @@ textarea{min-height:170px;resize:vertical}
     <p class="sig" id="sig"></p>
   </section>
 
-  <details>
+  <details id="editor" hidden>
     <summary>Message aur apna naam badlo</summary>
     <label for="inFrom">Kisne bheja</label>
     <input id="inFrom" value="Tumhara pyaar" maxlength="30" autocomplete="off">
@@ -144,6 +159,26 @@ Main ye saal, aane wale har saal, aur har mushkil din bas tumhare saath guzaarna
 I love you, bahut zyada. Happy Birthday, mere dil ki dhadkan!</textarea>
   </details>
 </main>
+
+<div class="pal" id="pal">
+  <div class="say hide" id="say" aria-live="polite"></div>
+  <button class="kid" id="kid" aria-label="Pintu se baat karo">
+    <svg viewBox="0 0 100 130" aria-hidden="true">
+      <rect x="33" y="114" width="13" height="13" rx="5" fill="#3a2a5c"/><rect x="54" y="114" width="13" height="13" rx="5" fill="#3a2a5c"/>
+      <rect x="26" y="78" width="48" height="42" rx="16" fill="#5fd7c0"/>
+      <text x="50" y="106" text-anchor="middle" font-size="18" fill="#ff7aa8">♥</text>
+      <rect x="70" y="84" width="10" height="26" rx="5" fill="#5fd7c0"/><circle cx="75" cy="112" r="5.5" fill="#ffd2a8"/>
+      <g class="wave"><rect x="20" y="72" width="10" height="28" rx="5" fill="#5fd7c0"/><circle cx="25" cy="70" r="6" fill="#ffd2a8"/></g>
+      <circle cx="20" cy="54" r="5" fill="#ffd2a8"/><circle cx="80" cy="54" r="5" fill="#ffd2a8"/>
+      <circle cx="50" cy="50" r="30" fill="#ffd2a8"/>
+      <path d="M21 46 Q22 24 40 25 L37 9 L48 22 L56 5 L61 24 L73 13 L71 30 Q80 33 79 48 Q62 31 21 46Z" fill="#3a2a5c"/>
+      <path d="M32 45 Q39 40 45 45 M55 45 Q61 40 68 45" stroke="#3a2a5c" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <g class="eyes"><circle cx="39" cy="54" r="4.6" fill="#2a1a40"/><circle cx="61" cy="54" r="4.6" fill="#2a1a40"/><circle cx="40.6" cy="52.4" r="1.5" fill="#fff"/><circle cx="62.6" cy="52.4" r="1.5" fill="#fff"/></g>
+      <circle cx="30" cy="65" r="5" fill="#ff7aa8" opacity=".55"/><circle cx="70" cy="65" r="5" fill="#ff7aa8" opacity=".55"/>
+      <path d="M37 63 Q50 82 63 63 Z" fill="#8a2a3a"/><path d="M43 71 Q50 79 57 71 Q50 75 43 71Z" fill="#ff7aa8"/>
+    </svg>
+  </button>
+</div>
 
 <script>
 (function(){
@@ -215,6 +250,9 @@ I love you, bahut zyada. Happy Birthday, mere dil ki dhadkan!</textarea>
     });
   });
 
+  // editor panel is hidden from the viewer; add #edit to the link to show it
+  function showEd(){$('editor').hidden=location.hash!=='#edit'}showEd();addEventListener('hashchange',showEd);
+
   // countdown to 20 Dec
   function cdTick(){
     var n=new Date(),y=n.getFullYear(),t=new Date(y,11,20),end=new Date(y,11,21),note=$('cd-note');
@@ -260,6 +298,24 @@ I love you, bahut zyada. Happy Birthday, mere dil ki dhadkan!</textarea>
   checkLock();setInterval(checkLock,1000);
   $('inMsg').addEventListener('input',function(){if(opened){$('msg').classList.remove('typing');clearInterval(tw);$('msg').textContent=$('inMsg').value}});
   $('inFrom').addEventListener('input',function(){if(opened&&$('sig').textContent)$('sig').textContent='— '+($('inFrom').value.trim()||'Tumhara pyaar')});
+  // Pintu, the little mascot
+  var kid=$('kid'),say=$('say'),sayT=0,celebrated=false;
+  function speak(t,ms){say.textContent=t;say.classList.remove('hide');clearTimeout(sayT);sayT=setTimeout(function(){say.classList.add('hide')},ms||3800)}
+  function lines(){
+    if(opened)return ['Happy Birthday, Sangita! 🎂','Ye message sirf tumhare liye hai ♥','Mujhe bhi cake dena, please!','Tum sabse pyaari ho!'];
+    if(locked)return ['Gift abhi band hai, thoda sabar karo!','20 December ko sab khulega, promise!','Balloons abhi nahi phutenge, hehe!','Mujhe bhi cake chahiye!'];
+    return ['Dekho dekho, kuch khul raha hai!'];
+  }
+  function hop(){kid.classList.remove('jump');void kid.offsetWidth;kid.classList.add('jump');setTimeout(function(){kid.classList.remove('jump')},850)}
+  kid.addEventListener('click',function(){
+    var L=lines();speak(L[(Math.random()*L.length)|0]);hop();
+    var r=kid.getBoundingClientRect();boom(r.left+r.width/2,r.top+10,36,null,true);
+  });
+  setTimeout(function(){speak('Hehe, hello Sangita! Aaj toh party banti hai 🎉',4500)},2500);
+  setInterval(function(){
+    if(opened&&!celebrated){celebrated=true;hop();speak('Happy Birthday, Sangita! 🎂🎉',6000);return}
+    if(say.classList.contains('hide')&&Math.random()<.35){var L=lines();speak(L[(Math.random()*L.length)|0])}
+  },3500);
 })();
 </script>
 </body>
